@@ -151,6 +151,7 @@
     socat
     inputs.sessionizer.packages.${pkgs.stdenv.hostPlatform.system}.default
     lutgen
+    dos2unix
     # customPkgs.odin-bindgen
 
     # Browsers
