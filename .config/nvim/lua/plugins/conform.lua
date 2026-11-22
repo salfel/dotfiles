@@ -5,6 +5,7 @@ return {
 			lua = { "stylua" },
 			go = { "gofmt" },
 			python = { "black" },
+			c = { "clang-format" },
 			cpp = { "clang-format" },
 			astro = { "prettier" },
 			javascript = { "biome" },
@@ -16,6 +17,11 @@ return {
 			sh = { "beautysh" },
 			blade = { "blade-formatter" },
 			qml = { "qmlformat" },
+		},
+		formatters = {
+			["clang-format"] = {
+				prepend_args = { "--fallback-style=Microsoft" },
+			},
 		},
 		format_on_save = {
 			timeout_ms = 3000,

@@ -41,9 +41,43 @@ local pyright_settings = {
 	},
 }
 
+local function java_root(bufnr, on_dir)
+	local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
+	while dir do
+		if vim.fn.isdirectory(dir .. "/src/main/java") == 1 or vim.fn.isdirectory(dir .. "/src/test/java") == 1 then
+			on_dir(dir)
+			return
+		end
+		local parent = vim.fs.dirname(dir)
+		if parent == dir then
+			break
+		end
+		dir = parent
+	end
+
+	-- Fall back to normal Maven/Gradle or repository roots for other projects.
+	on_dir(vim.fs.root(bufnr, {
+		"pom.xml",
+		"build.gradle",
+		"build.gradle.kts",
+		"settings.gradle",
+		"settings.gradle.kts",
+		".git",
+	}))
+end
+
 local jdtls_settings = {
+	-- This assignment has no Maven/Gradle descriptor. Its Java project lives
+	-- under src/wordladder and uses the conventional nested source folders.
+	root_dir = java_root,
 	settings = {
 		java = {
+			project = {
+				sourcePaths = { "src/main/java", "src/test/java" },
+				referencedLibraries = {
+					"/home/felix/dev/classroom/drei/swj/lib/**/*.jar",
+				},
+			},
 			configuration = {
 				runtimes = {
 					{
@@ -73,6 +107,14 @@ return {
 		})
 		require("mason-lspconfig").setup({
 			ensure_installed = { "gopls", "astro", "pyright", "bashls" },
+		})
+
+		-- CMake Tools generates compile_commands.json from the project's CMake
+		-- configuration. clangd reads it for the actual compiler flags,
+		-- include paths, defines, and language standard.
+		vim.lsp.config("clangd", {
+			cmd = { "clangd", "--background-index", "--clang-tidy" },
+			root_markers = { "compile_commands.json", "CMakeLists.txt", ".clangd", ".git" },
 		})
 
 		-- Language Servers not able to be installed through mason due to dynamic linking
