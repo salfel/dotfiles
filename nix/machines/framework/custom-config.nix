@@ -1,7 +1,7 @@
 {
   hardware.fw-fanctrl = {
     enable = false;
-    config = {
+    settings = {
       defaultStrategy = "medium";
     };
   };

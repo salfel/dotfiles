@@ -156,7 +156,7 @@
 
     # Browsers
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
-    brave
+    chromium
 
     # Productivity
     libreoffice
@@ -172,15 +172,17 @@
     zathura
 
     # Dev Apps
+    jetbrains.idea
     vscode
     cursor-cli
-    codex
     claude-code
     postman
     qemu
     renderdoc
     opencode
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.grok-bot
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.t3code-desktop
     filezilla
 
     # Games
