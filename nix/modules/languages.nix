@@ -50,6 +50,7 @@
     kdePackages.qtdeclarative
 
     # Build tools
+    (maven.override {jdk_headless = jdk25;})
     pkg-config
 
     # Debuggers
