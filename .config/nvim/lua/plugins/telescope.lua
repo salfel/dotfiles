@@ -8,6 +8,11 @@ return {
 	config = function()
 		local actions = require("telescope.actions")
 
+		local function project_root()
+			local root = vim.fs.root(0, { "CMakePresets.json", "CMakeLists.txt", ".git" })
+			return root or vim.fn.getcwd()
+		end
+
 		require("telescope").setup({
 			defaults = {
 				vimgrep_arguments = {
@@ -65,9 +70,21 @@ return {
 
 		wk.add({
 			{ "<leader>f", group = "[F]ind" },
-			{ "<leader>ff", builtin.find_files, desc = "Find Files" },
+			{
+				"<leader>ff",
+				function()
+					builtin.find_files({ cwd = project_root() })
+				end,
+				desc = "Find Files",
+			},
 			{ "<leader>fh", builtin.oldfiles, desc = "History" },
-			{ "<leader>fg", builtin.live_grep, desc = "Live Grep" },
+			{
+				"<leader>fg",
+				function()
+					builtin.live_grep({ cwd = project_root() })
+				end,
+				desc = "Live Grep",
+			},
 			{ "<leader>fb", builtin.buffers, desc = "Buffers" },
 			{ "<leader>fs", builtin.lsp_workspace_symbols, desc = "Lsp Symbols" },
 		})
