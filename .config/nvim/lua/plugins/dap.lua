@@ -15,22 +15,28 @@ return {
 		dap.adapters.gdb = {
 			type = "executable",
 			command = "gdb",
-			args = { "--interpreter=dap", "--eval-command", "set pretty print on" },
-		}
-
-		dap.configurations.odin = {
-			{
-				name = "Launch",
-				type = "gdb",
-				request = "launch",
-				program = function()
-					return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
-				end,
-				cwd = "${workspaceFolder}",
-				stopAtBeginningOfMainSubProgram = true,
-				args = {},
+			args = {
+				"--quiet",
+				"--interpreter=dap",
+				"--eval-command",
+				"set print pretty on",
 			},
 		}
+
+		local gdb_launch = {
+			name = "Launch with GDB",
+			type = "gdb",
+			request = "launch",
+			program = function()
+				return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+			end,
+			cwd = "${workspaceFolder}",
+			stopAtBeginningOfMainSubprogram = true,
+			args = {},
+		}
+		dap.configurations.c = { gdb_launch }
+		dap.configurations.cpp = { gdb_launch }
+		dap.configurations.odin = { gdb_launch }
 
 		dap.listeners.before.attach.dapui_config = function()
 			dapui.open()
@@ -71,6 +77,27 @@ return {
 				"<leader>dn",
 				dap.step_out,
 				desc = "Step out",
+			},
+			{
+				"<leader>du",
+				dapui.toggle,
+				desc = "Toggle debug UI",
+			},
+			{
+				"<leader>dr",
+				dap.repl.toggle,
+				desc = "Toggle debug REPL",
+			},
+			{
+				"<leader>dq",
+				dap.terminate,
+				desc = "Terminate session",
+			},
+			{
+				"<leader>de",
+				dapui.eval,
+				desc = "Evaluate expression",
+				mode = { "n", "v" },
 			},
 		})
 	end,
