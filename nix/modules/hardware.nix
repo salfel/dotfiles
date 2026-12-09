@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   environment.systemPackages = with pkgs; [
     platformio
     kicad
@@ -7,6 +7,7 @@
     stlink
     openocd
     ninja
+    pyocd
   ];
 
   services.udev.packages = with pkgs; [
