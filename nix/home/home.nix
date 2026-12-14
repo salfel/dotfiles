@@ -3,7 +3,7 @@
   customPkgs,
   ...
 }: {
-  imports = [./languages ./terminal ./secrets.nix];
+  imports = [./desktop ./languages ./terminal ./secrets.nix];
 
   catppuccin = {
     enable = true;
