@@ -122,7 +122,6 @@
 
   environment.systemPackages = with pkgs; [
     # Desktop Utilities
-    rofi
     hyprpaper
     hypridle
     hyprlock
